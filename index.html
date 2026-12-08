@@ -1,234 +1,656 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="antigravity-clean-blueprint">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>12 家标杆企业 AI-Native 研发度量指标交互矩阵</title>
+<script>
+(function() {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var qt = p.get('theme');
+    var valid = ['antigravity-clean-blueprint','consulting-blue-teal','editorial-green-benchmark','gcloud-dotted-architecture','whitepaper-cool-engineering','dark-slate-telemetry'];
+    if (qt && valid.indexOf(qt) !== -1) {
+      document.documentElement.setAttribute('data-theme', qt);
+      localStorage.setItem('if_matrix_theme', qt);
+    } else {
+      var saved = localStorage.getItem('if_matrix_theme');
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
 <style>
-  :root {
-    --bg: #F8FAFC;
-    --card: #FFFFFF;
-    --ink: #1A2332;
-    --ink-2: #475569;
-    --muted: #64748B;
-    --line: #E2E8F0;
-    --line-strong: #CBD5E1;
-    --primary: #315BB1;
-    --primary-bg: #EEF4FF;
-    --teal: #47ADC6;
-    --teal-bg: #ECFEFF;
-    --duo-fg: #1D4ED8; --duo-bg: #EFF6FF; --duo-bd: #BFDBFE; --duo-top: #2563EB;
-    --kuai-fg: #15803D; --kuai-bg: #F0FDF4; --kuai-bd: #BBF7D0; --kuai-top: #16A34A;
-    --hao-fg: #B91C1C; --hao-bg: #FEF2F2; --hao-bd: #FECACA; --hao-top: #DC2626;
-    --she-fg: #B45309; --she-bg: #FFFBEB; --she-bd: #FDE68A; --she-top: #D97706;
-    --g-bg: #ECFDF5; --g-fg: #065F46; --g-bd: #6EE7B7;
-    --q-bg: #F8FAFC; --q-fg: #475569; --q-bd: #CBD5E1;
+  /* =========================================================================
+     THEME TOKENS — Default: Pure Antigravity Clean Blueprint (GT-CHART-01)
+     ========================================================================= */
+  :root, html[data-theme="antigravity-clean-blueprint"] {
+    --ground: #ffffff;
+    --ground-pattern: none;
+    --ground-size: auto;
+    --stage-bg: #f3f5f8;
+    --stage-border: #e8ecf2;
+    --stage-radius: 22px;
+    --stage-pad: 16px;
+    --card-bg: #ffffff;
+    --card-border: #e5e7eb;
+    --card-radius: 14px;
+    --card-shadow: none;
+    --ink: #111827;
+    --ink-2: #374151;
+    --muted: #5f6368;
+    --eyebrow-fg: #64748b;
+    --accent: #1a73e8;
+    --accent-contrast: #ffffff;
+    --btn-radius: 8px;
+    --pill-radius: 6px;
+    --banner-bg: #ebf3fe;
+    --banner-border: #d2e3fc;
+    --banner-ink: #1967d2;
+    --tbl-head-bg: #f8fafc;
+    --tbl-comp-bg: #f8fafc;
+    --tbl-sticky-bg: #ffffff;
+    --tbl-zebra: #fafbfd;
+    --tbl-row-hl: #ebf3fe;
+    --tbl-line: #e5e7eb;
+    --tbl-line-strong: #cbd5e1;
+    --g-duo-fg: #1967d2; --g-duo-bg: #e8f0fe; --g-duo-top: #1a73e8;
+    --g-kuai-fg: #137333; --g-kuai-bg: #e6f4ea; --g-kuai-top: #34a853;
+    --g-hao-fg: #c5221f; --g-hao-bg: #fce8e6; --g-hao-top: #ea4335;
+    --g-she-fg: #b06000; --g-she-bg: #fef7e0; --g-she-top: #fbbc05;
+    --q-pill-bg: #e6f4ea; --q-pill-fg: #137333; --q-pill-bd: #81c995;
+    --qual-pill-bg: #f1f3f4; --qual-pill-fg: #5f6368; --qual-pill-bd: #cbd5e1;
+    --font-display: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-body: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    --font-num: "Helvetica Neue", Arial, sans-serif;
+    --font-mono: Menlo, Monaco, ui-monospace, monospace;
+    --title-bar: none;
+    --hero-ring: 1;
+    --shell-rail: none;
+    color-scheme: light;
   }
+
+  /* 2. Consulting Blue-Teal */
+  html[data-theme="consulting-blue-teal"] {
+    --ground: #ffffff;
+    --ground-pattern: none;
+    --stage-bg: #edf2f9;
+    --stage-border: #dee5ef;
+    --stage-radius: 2px;
+    --stage-pad: 14px;
+    --card-bg: #ffffff;
+    --card-border: #cccccc;
+    --card-radius: 2px;
+    --card-shadow: none;
+    --ink: #1a2332;
+    --ink-2: #333333;
+    --muted: #666666;
+    --eyebrow-fg: #315bb1;
+    --accent: #315bb1;
+    --accent-contrast: #ffffff;
+    --btn-radius: 2px;
+    --pill-radius: 2px;
+    --banner-bg: #edf2f9;
+    --banner-border: #dee5ef;
+    --banner-ink: #1a2332;
+    --tbl-head-bg: #f5f8fc;
+    --tbl-comp-bg: #edf2f9;
+    --tbl-sticky-bg: #ffffff;
+    --tbl-zebra: #fafcfe;
+    --tbl-row-hl: #e6effa;
+    --tbl-line: #e2e8f0;
+    --tbl-line-strong: #94a3b8;
+    --g-duo-fg: #ffffff; --g-duo-bg: #315bb1; --g-duo-top: #1a2332;
+    --g-kuai-fg: #1a2332; --g-kuai-bg: #d7e7fe; --g-kuai-top: #4e81b8;
+    --g-hao-fg: #0e4a5a; --g-hao-bg: #d6f5f7; --g-hao-top: #47adc6;
+    --g-she-fg: #1a2332; --g-she-bg: #dee5ef; --g-she-top: #4e81b8;
+    --q-pill-bg: #edf2f9; --q-pill-fg: #315bb1; --q-pill-bd: #89bcfd;
+    --qual-pill-bg: #f8fafc; --qual-pill-fg: #666666; --qual-pill-bd: #cccccc;
+    --font-display: "PingFang SC", "DengXian", "Microsoft YaHei", sans-serif;
+    --font-body: "PingFang SC", "DengXian", "Microsoft YaHei", sans-serif;
+    --font-num: Georgia, serif;
+    --font-mono: ui-monospace, Menlo, monospace;
+    --title-bar: 5px solid #315bb1;
+    --hero-ring: 0;
+    --shell-rail: none;
+    color-scheme: light;
+  }
+
+  /* 3. Editorial Green Benchmark */
+  html[data-theme="editorial-green-benchmark"] {
+    --ground: #ffffff;
+    --ground-pattern: none;
+    --stage-bg: #f9f7f1;
+    --stage-border: rgba(81, 72, 37, 0.18);
+    --stage-radius: 2px;
+    --stage-pad: 16px;
+    --card-bg: #ffffff;
+    --card-border: rgba(81, 72, 37, 0.22);
+    --card-radius: 2px;
+    --card-shadow: none;
+    --ink: #211e0f;
+    --ink-2: #3a341c;
+    --muted: #514825;
+    --eyebrow-fg: #706433;
+    --accent: #284d32;
+    --accent-contrast: #ffffff;
+    --btn-radius: 2px;
+    --pill-radius: 2px;
+    --banner-bg: #ece8d9;
+    --banner-border: rgba(81, 72, 37, 0.28);
+    --banner-ink: #211e0f;
+    --tbl-head-bg: #f6f4ec;
+    --tbl-comp-bg: #ece8d9;
+    --tbl-sticky-bg: #ffffff;
+    --tbl-zebra: #fcfbf7;
+    --tbl-row-hl: rgba(72, 137, 89, 0.12);
+    --tbl-line: rgba(81, 72, 37, 0.14);
+    --tbl-line-strong: rgba(81, 72, 37, 0.42);
+    --g-duo-fg: #102015; --g-duo-bg: rgba(72, 137, 89, 0.24); --g-duo-top: #284d32;
+    --g-kuai-fg: #211e0f; --g-kuai-bg: rgba(72, 137, 89, 0.14); --g-kuai-top: #488959;
+    --g-hao-fg: #7a3e3a; --g-hao-bg: rgba(176, 98, 92, 0.14); --g-hao-top: #7a3e3a;
+    --g-she-fg: #514825; --g-she-bg: #ece8d9; --g-she-top: #706433;
+    --q-pill-bg: rgba(72, 137, 89, 0.12); --q-pill-fg: #284d32; --q-pill-bd: rgba(40, 77, 50, 0.35);
+    --qual-pill-bg: #f8f6ee; --qual-pill-fg: #514825; --qual-pill-bd: rgba(81, 72, 37, 0.32);
+    --font-display: Georgia, "Songti SC", "PingFang SC", serif;
+    --font-body: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-num: Georgia, serif;
+    --font-mono: Menlo, Monaco, monospace;
+    --title-bar: none;
+    --hero-ring: 0;
+    --shell-rail: 1px solid rgba(81, 72, 37, 0.18);
+    color-scheme: light;
+  }
+
+  /* 4. GCloud Dotted Architecture */
+  html[data-theme="gcloud-dotted-architecture"] {
+    --ground: #f8fafc;
+    --ground-pattern: radial-gradient(#cbd5e1 1.1px, transparent 1.1px);
+    --ground-size: 18px 18px;
+    --stage-bg: rgba(255, 255, 255, 0.88);
+    --stage-border: #cbd5e1;
+    --stage-radius: 14px;
+    --stage-pad: 16px;
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --card-radius: 10px;
+    --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --ink: #1e293b;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --eyebrow-fg: #233042;
+    --accent: #233042;
+    --accent-contrast: #f8fafc;
+    --btn-radius: 7px;
+    --pill-radius: 6px;
+    --banner-bg: #f1f5f9;
+    --banner-border: #cbd5e1;
+    --banner-ink: #1e293b;
+    --tbl-head-bg: #f8fafc;
+    --tbl-comp-bg: #f1f5f9;
+    --tbl-sticky-bg: #ffffff;
+    --tbl-zebra: #f8fafc;
+    --tbl-row-hl: #eff6ff;
+    --tbl-line: #e2e8f0;
+    --tbl-line-strong: #cbd5e1;
+    --g-duo-fg: #1d4ed8; --g-duo-bg: #eff6ff; --g-duo-top: #3b82f6;
+    --g-kuai-fg: #15803d; --g-kuai-bg: #f0fdf4; --g-kuai-top: #16a34a;
+    --g-hao-fg: #b91c1c; --g-hao-bg: #fef2f2; --g-hao-top: #dc2626;
+    --g-she-fg: #b45309; --g-she-bg: #fffbeb; --g-she-top: #d97706;
+    --q-pill-bg: #eff6ff; --q-pill-fg: #1d4ed8; --q-pill-bd: #93c5fd;
+    --qual-pill-bg: #f8fafc; --qual-pill-fg: #475569; --qual-pill-bd: #cbd5e1;
+    --font-display: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-body: "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-num: "Helvetica Neue", Arial, sans-serif;
+    --font-mono: Menlo, Monaco, monospace;
+    --title-bar: none;
+    --hero-ring: 0;
+    --shell-rail: none;
+    color-scheme: light;
+  }
+
+  /* 5. Whitepaper Cool Engineering */
+  html[data-theme="whitepaper-cool-engineering"] {
+    --ground: #f4f6f9;
+    --ground-pattern: none;
+    --stage-bg: #ffffff;
+    --stage-border: #cbd5e1;
+    --stage-radius: 10px;
+    --stage-pad: 16px;
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+    --card-radius: 8px;
+    --card-shadow: none;
+    --ink: #0f172a;
+    --ink-2: #1e293b;
+    --muted: #475569;
+    --eyebrow-fg: #1d4ed8;
+    --accent: #1d4ed8;
+    --accent-contrast: #ffffff;
+    --btn-radius: 6px;
+    --pill-radius: 5px;
+    --banner-bg: #eff6ff;
+    --banner-border: #bfdbfe;
+    --banner-ink: #1e3a8a;
+    --tbl-head-bg: #f8fafc;
+    --tbl-comp-bg: #f1f5f9;
+    --tbl-sticky-bg: #ffffff;
+    --tbl-zebra: #f8fafc;
+    --tbl-row-hl: #ede9fe;
+    --tbl-line: #e2e8f0;
+    --tbl-line-strong: #cbd5e1;
+    --g-duo-fg: #0369a1; --g-duo-bg: #e0f2fe; --g-duo-top: #0284c7;
+    --g-kuai-fg: #1d4ed8; --g-kuai-bg: #dbeafe; --g-kuai-top: #1d4ed8;
+    --g-hao-fg: #3730a3; --g-hao-bg: #e0e7ff; --g-hao-top: #4338ca;
+    --g-she-fg: #5b21b6; --g-she-bg: #f5f3ff; --g-she-top: #6d28d9;
+    --q-pill-bg: #dbeafe; --q-pill-fg: #1e40af; --q-pill-bd: #93c5fd;
+    --qual-pill-bg: #f5f3ff; --qual-pill-fg: #4c1d95; --qual-pill-bd: #c4b5fd;
+    --font-display: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-body: "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-num: "Helvetica Neue", Arial, sans-serif;
+    --font-mono: Menlo, Monaco, monospace;
+    --title-bar: 4px solid #6d28d9;
+    --hero-ring: 0;
+    --shell-rail: none;
+    color-scheme: light;
+  }
+
+  /* 6. Dark Slate Telemetry */
+  html[data-theme="dark-slate-telemetry"] {
+    --ground: #0b1220;
+    --ground-pattern: linear-gradient(to right, rgba(131,175,255,0.035) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(131,175,255,0.035) 1px, transparent 1px);
+    --ground-size: 48px 48px;
+    --stage-bg: #101b2b;
+    --stage-border: #26374c;
+    --stage-radius: 14px;
+    --stage-pad: 16px;
+    --card-bg: #152337;
+    --card-border: #26374c;
+    --card-radius: 10px;
+    --card-shadow: none;
+    --ink: #edf3fb;
+    --ink-2: #cbd5e1;
+    --muted: #8fa1ba;
+    --eyebrow-fg: #53ddb5;
+    --accent: #53ddb5;
+    --accent-contrast: #06131c;
+    --btn-radius: 6px;
+    --pill-radius: 5px;
+    --banner-bg: #101b2b;
+    --banner-border: #26374c;
+    --banner-ink: #53ddb5;
+    --tbl-head-bg: #101b2b;
+    --tbl-comp-bg: #101b2b;
+    --tbl-sticky-bg: #152337;
+    --tbl-zebra: #132033;
+    --tbl-row-hl: #1b2d47;
+    --tbl-line: #1e2d42;
+    --tbl-line-strong: #324763;
+    --g-duo-fg: #83afff; --g-duo-bg: rgba(131, 175, 255, 0.12); --g-duo-top: #83afff;
+    --g-kuai-fg: #53ddb5; --g-kuai-bg: rgba(83, 221, 181, 0.12); --g-kuai-top: #53ddb5;
+    --g-hao-fg: #f0b878; --g-hao-bg: rgba(240, 184, 120, 0.12); --g-hao-top: #f0b878;
+    --g-she-fg: #c2acf4; --g-she-bg: rgba(194, 172, 244, 0.12); --g-she-top: #c2acf4;
+    --q-pill-bg: rgba(83, 221, 181, 0.14); --q-pill-fg: #53ddb5; --q-pill-bd: rgba(83, 221, 181, 0.45);
+    --qual-pill-bg: #1b2a3e; --qual-pill-fg: #a0afc4; --qual-pill-bd: #394f6e;
+    --font-display: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-body: "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-num: "Helvetica Neue", Arial, sans-serif;
+    --font-mono: Menlo, Monaco, "SF Mono", monospace;
+    --title-bar: none;
+    --hero-ring: 0;
+    --shell-rail: none;
+    color-scheme: dark;
+  }
+
+  /* =========================================================================
+     BASE LAYOUT & COMPONENTS
+     ========================================================================= */
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--ground);
+    background-image: var(--ground-pattern);
+    background-size: var(--ground-size);
     color: var(--ink);
-    font-family: "DengXian", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font-body);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease-out, color 180ms ease-out;
   }
   .page {
-    max-width: 1440px;
+    max-width: 1640px;
+    width: 100%;
     margin: 0 auto;
-    padding: 28px 24px 48px;
+    padding: 24px 28px 44px;
+    border-left: var(--shell-rail);
+    border-right: var(--shell-rail);
   }
-  .hero {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 22px 26px;
+
+  /* Theme switcher strip */
+  .theme-strip {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    border-left: 4px solid var(--primary);
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+  }
+  .theme-strip-label {
+    font: 700 11px/1 var(--font-mono);
+    letter-spacing: .10em;
+    text-transform: uppercase;
+    color: var(--eyebrow-fg);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .theme-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--btn-radius);
+    background: var(--ground);
+    color: var(--ink-2);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 150ms ease-out;
+  }
+  .theme-btn:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .theme-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .swatches {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .sw {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(128,128,128,0.28);
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 16px;
+  }
+  .hero-left {
+    border-left: var(--title-bar);
+    padding-left: 0;
+  }
+  html[data-theme="consulting-blue-teal"] .hero-left,
+  html[data-theme="whitepaper-cool-engineering"] .hero-left {
+    padding-left: 14px;
+  }
+  .eyebrow {
+    font: 700 11px/1.2 var(--font-mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--eyebrow-fg);
+    margin-bottom: 6px;
   }
   .hero h1 {
     margin: 0 0 6px;
-    font-size: 22px;
+    font-family: var(--font-display);
+    font-size: 25px;
     font-weight: 700;
     color: var(--ink);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
   }
   .hero p {
     margin: 0;
     font-size: 13.5px;
-    color: var(--ink-2);
+    color: var(--muted);
   }
   .kpi-strip {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
+    align-items: stretch;
   }
   .kpi-box {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    padding: 10px 16px;
-    min-width: 112px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    padding: 9px 15px;
+    min-width: 106px;
+    text-align: center;
   }
+  /* Only ONE focal hero node gets the 4-color gradient border in antigravity-clean-blueprint */
+  html[data-theme="antigravity-clean-blueprint"] .kpi-hero {
+    border: 2px solid transparent;
+    background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+                linear-gradient(125deg, #34a853, #4285f4, #fbbc05, #ea4335) border-box;
+  }
+  html[data-theme="gcloud-dotted-architecture"] .kpi-hero {
+    background: #233042;
+    border-color: #233042;
+  }
+  html[data-theme="gcloud-dotted-architecture"] .kpi-hero .kpi-num { color: #f8fafc; }
+  html[data-theme="gcloud-dotted-architecture"] .kpi-hero .kpi-lbl { color: #cbd5e1; }
   .kpi-num {
-    font-family: "Georgia", serif;
+    font-family: var(--font-num);
     font-variant-numeric: tabular-nums;
     font-size: 22px;
-    font-weight: 700;
-    color: var(--primary);
+    font-weight: 800;
+    color: var(--accent);
     line-height: 1.15;
   }
   .kpi-lbl {
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
     margin-top: 2px;
   }
+
+  /* Stage Container (Outer Ground -> Stage -> Cards) */
+  .stage {
+    background: var(--stage-bg);
+    border: 1px solid var(--stage-border);
+    border-radius: var(--stage-radius);
+    padding: var(--stage-pad);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .toolbar {
-    margin-top: 16px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 14px 18px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: 12px 16px;
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
     align-items: center;
     justify-content: space-between;
   }
   .filter-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 7px;
     align-items: center;
   }
   .filter-label {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--muted);
-    margin-right: 4px;
+    margin-right: 3px;
   }
   .btn-pill {
-    border: 1px solid var(--line-strong);
-    background: #FFFFFF;
+    border: 1px solid var(--card-border);
+    background: var(--ground);
     color: var(--ink-2);
-    border-radius: 3px;
-    padding: 6px 12px;
+    border-radius: var(--btn-radius);
+    padding: 6px 11px;
     font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
     transition: all 150ms ease-out;
   }
-  .btn-pill:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-pill:hover { border-color: var(--accent); color: var(--ink); }
   .btn-pill.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #FFFFFF;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
   }
   .search-input {
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    padding: 7px 12px;
-    font-size: 13px;
-    min-width: 240px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--btn-radius);
+    padding: 6px 11px;
+    font-size: 12.5px;
+    min-width: 245px;
     color: var(--ink);
-    background: #FFFFFF;
+    background: var(--ground);
   }
-  .search-input:focus { outline: 2px solid var(--primary); border-color: transparent; }
-  .view-tabs {
-    display: flex;
-    gap: 6px;
-  }
-  .legend-row {
-    margin-top: 12px;
+  .search-input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+  .legend-bar {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    padding: 9px 16px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    font-size: 12.5px;
-    color: var(--ink-2);
+    font-size: 12px;
+    color: var(--muted);
   }
   .legend-pills { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .pill {
-    display: inline-block;
-    padding: 4px 8px;
-    border-radius: 3px;
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.25;
-    white-space: nowrap;
-  }
-  .pill-g { background: var(--g-bg); color: var(--g-fg); border: 1px solid var(--g-bd); }
-  .pill-q { background: var(--q-bg); color: var(--q-fg); border: 1px dashed var(--q-bd); }
+
+  /* Matrix Card — wide columns + normal-wrap guard so pills NEVER cross borders */
   .matrix-wrap {
-    margin-top: 12px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 4px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
     overflow-x: auto;
   }
   table.hm {
     width: 100%;
-    min-width: 1200px;
-    border-collapse: collapse;
+    min-width: 1562px;
+    border-collapse: separate;
+    border-spacing: 0;
     table-layout: fixed;
   }
   table.hm th, table.hm td {
-    border-bottom: 1px solid var(--line);
-    border-right: 1px solid #EEF2F7;
-    padding: 8px 6px;
+    border-bottom: 1px solid var(--tbl-line);
+    border-right: 1px solid var(--tbl-line);
+    padding: 7px 5px;
     text-align: center;
     vertical-align: middle;
   }
-  table.hm th.group-end, table.hm td.group-end { border-right: 2px solid var(--line-strong); }
-  .th-comp {
-    width: 155px;
-    text-align: left !important;
-    padding-left: 14px !important;
-    background: #F1F5F9;
-    font-size: 13px;
-    font-weight: 700;
-    border-right: 2px solid var(--line-strong) !important;
-    border-bottom: 2px solid var(--line-strong) !important;
+  table.hm th.group-end, table.hm td.group-end {
+    border-right: 2px solid var(--tbl-line-strong);
   }
-  .th-g { font-size: 13px; font-weight: 700; padding: 8px 6px; }
-  .g-duo  { color: var(--duo-fg); background: var(--duo-bg); border-top: 3px solid var(--duo-top); }
-  .g-kuai { color: var(--kuai-fg); background: var(--kuai-bg); border-top: 3px solid var(--kuai-top); }
-  .g-hao  { color: var(--hao-fg); background: var(--hao-bg); border-top: 3px solid var(--hao-top); }
-  .g-she  { color: var(--she-fg); background: var(--she-bg); border-top: 3px solid var(--she-top); }
+  .th-comp {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    text-align: left !important;
+    padding: 9px 14px !important;
+    background: var(--tbl-comp-bg);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    border-right: 2px solid var(--tbl-line-strong) !important;
+    border-bottom: 2px solid var(--tbl-line-strong) !important;
+  }
+  .th-g {
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 6px;
+  }
+  .g-duo  { color: var(--g-duo-fg);  background: var(--g-duo-bg);  border-top: 3px solid var(--g-duo-top); }
+  .g-kuai { color: var(--g-kuai-fg); background: var(--g-kuai-bg); border-top: 3px solid var(--g-kuai-top); }
+  .g-hao  { color: var(--g-hao-fg);  background: var(--g-hao-bg);  border-top: 3px solid var(--g-hao-top); }
+  .g-she  { color: var(--g-she-fg);  background: var(--g-she-bg);  border-top: 3px solid var(--g-she-top); }
   .th-sub {
-    background: #F8FAFC;
+    background: var(--tbl-head-bg);
     color: var(--ink-2);
     font-size: 11.5px;
     font-weight: 700;
-    border-bottom: 2px solid var(--line-strong) !important;
+    padding: 8px 4px;
+    border-bottom: 2px solid var(--tbl-line-strong) !important;
+    white-space: normal;
+    line-height: 1.25;
   }
+  tbody tr:nth-child(even) td { background: var(--tbl-zebra); }
+  tbody tr:nth-child(odd) td { background: var(--card-bg); }
+  tbody tr.highlight-row td { background: var(--tbl-row-hl) !important; }
   .comp-td {
+    position: sticky;
+    left: 0;
+    z-index: 3;
     text-align: left !important;
-    padding: 10px 14px !important;
-    border-right: 2px solid var(--line-strong) !important;
+    padding: 8px 14px !important;
+    background: var(--tbl-sticky-bg) !important;
+    border-right: 2px solid var(--tbl-line-strong) !important;
     cursor: pointer;
   }
-  .comp-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-  .comp-arch { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  tbody tr:nth-child(even) .comp-td { background: var(--tbl-zebra) !important; }
+  tbody tr.highlight-row .comp-td { background: var(--tbl-row-hl) !important; }
+  .comp-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .comp-arch { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  /* Pill strictly bounded within cell so it can NEVER touch or cross vertical borders */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 4px 7px;
+    border-radius: var(--pill-radius);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: normal;
+    word-break: keep-all;
+    text-align: center;
+  }
+  .pill-g { background: var(--q-pill-bg); color: var(--q-pill-fg); border: 1px solid var(--q-pill-bd); }
+  .pill-q { background: var(--qual-pill-bg); color: var(--qual-pill-fg); border: 1px dashed var(--qual-pill-bd); }
   .m-btn {
     cursor: pointer;
     transition: transform 120ms ease-out, box-shadow 120ms ease-out;
   }
-  .m-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(15,23,42,0.12); }
+  .m-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(15,23,42,0.14); }
   .dimmed { opacity: 0.16; }
-  .highlight-row { background: #F8FBFF; }
 
   /* Table view */
   .detail-table-wrap {
-    margin-top: 12px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 4px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
     overflow-x: auto;
     display: none;
   }
@@ -238,45 +660,29 @@
     font-size: 13px;
   }
   table.dt th {
-    background: #F1F5F9;
+    background: var(--tbl-head-bg);
     text-align: left;
     padding: 10px 14px;
-    border-bottom: 2px solid var(--line-strong);
+    border-bottom: 2px solid var(--tbl-line-strong);
     color: var(--ink);
     font-weight: 700;
   }
   table.dt td {
     padding: 12px 14px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--tbl-line);
     vertical-align: top;
+    color: var(--ink-2);
   }
   table.dt ul { margin: 0; padding-left: 18px; }
   table.dt li { margin-bottom: 5px; }
 
-  /* Tooltip & Drawer */
-  #tooltip {
-    display: none;
-    position: fixed;
-    z-index: 50;
-    max-width: 360px;
-    background: #FFFFFF;
-    border: 1px solid var(--line-strong);
-    border-left: 4px solid var(--primary);
-    border-radius: 4px;
-    padding: 11px 14px;
-    box-shadow: 0 10px 26px rgba(15,23,42,0.14);
-    pointer-events: none;
-    font-size: 12.5px;
-  }
-  #tt-head { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-  #tt-body { color: var(--ink-2); }
+  /* Detail Drawer */
   .drawer {
-    margin-top: 16px;
-    background: var(--card);
-    border: 1px solid var(--line-strong);
-    border-top: 3px solid var(--primary);
-    border-radius: 4px;
-    padding: 18px 22px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--card-radius);
+    padding: 16px 20px;
     display: none;
   }
   .drawer-head {
@@ -288,96 +694,156 @@
   .drawer-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
+    gap: 10px;
   }
   .drawer-card {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 3px;
+    background: var(--stage-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--btn-radius);
     padding: 12px 14px;
   }
-  .drawer-card h4 { margin: 0 0 6px; font-size: 13px; color: var(--primary); }
+  .drawer-card h4 { margin: 0 0 6px; font-size: 12.5px; color: var(--eyebrow-fg); }
   .drawer-card p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+  /* Stage bottom takeaway banner */
+  .banner-takeaway {
+    background: var(--banner-bg);
+    border: 1px solid var(--banner-border);
+    border-radius: var(--btn-radius);
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--banner-ink);
+    font-weight: 600;
+  }
+
+  /* Outer canvas bottom verdict + source */
   .footer-note {
-    margin-top: 16px;
-    font-size: 12px;
-    color: var(--muted);
+    margin-top: 14px;
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
   }
+  .verdict-line {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .source-line {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Floating Tooltip */
+  #tooltip {
+    display: none;
+    position: fixed;
+    z-index: 50;
+    max-width: 360px;
+    background: var(--card-bg);
+    border: 1px solid var(--tbl-line-strong);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--btn-radius);
+    padding: 11px 14px;
+    box-shadow: 0 12px 28px rgba(15,23,42,0.18);
+    pointer-events: none;
+    font-size: 12.5px;
+  }
+  #tt-head { font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  #tt-body { color: var(--ink-2); }
 </style>
 </head>
 <body>
 <div class="page">
+  <div class="theme-strip">
+    <span class="theme-strip-label">视觉风格切换 · 6 套方案</span>
+    <div class="theme-buttons" id="theme-buttons"></div>
+  </div>
+
   <header class="hero">
-    <div>
+    <div class="hero-left">
+      <div class="eyebrow">AI-NATIVE ENGINEERING BENCHMARKS · 12 ORGANIZATIONS</div>
       <h1>12 家标杆企业在“多、快、好、省”聚合维度下的指标交互矩阵</h1>
-      <p>点击任意企业名称或指标胶囊，可固定展开四维指标组合与一线实测数据明细；支持按维度与披露类型即时筛选。</p>
+      <p>悬停指标胶囊可查看实测数据，点击任意企业名称或胶囊可展开四维明细对照；支持按维度与披露状态即时过滤。</p>
     </div>
     <div class="kpi-strip">
       <div class="kpi-box"><div class="kpi-num">12</div><div class="kpi-lbl">标杆企业样本</div></div>
       <div class="kpi-box"><div class="kpi-num">10</div><div class="kpi-lbl">纯结果指标列</div></div>
-      <div class="kpi-box"><div class="kpi-num" id="kpi-pills">0</div><div class="kpi-lbl">当前命中指标数</div></div>
+      <div class="kpi-box kpi-hero"><div class="kpi-num" id="kpi-pills">0</div><div class="kpi-lbl">当前命中指标</div></div>
     </div>
   </header>
 
-  <section class="toolbar">
-    <div class="filter-group">
-      <span class="filter-label">维度筛选</span>
-      <button class="btn-pill active" data-dim="all">全部维度</button>
-      <button class="btn-pill" data-dim="多">多 · 产出与吞吐</button>
-      <button class="btn-pill" data-dim="快">快 · 速度与周期</button>
-      <button class="btn-pill" data-dim="好">好 · 质量与稳定</button>
-      <button class="btn-pill" data-dim="省">省 · 成本与专注</button>
-    </div>
-    <div class="filter-group">
-      <span class="filter-label">披露状态</span>
-      <button class="btn-pill active" data-kind="all">全部</button>
-      <button class="btn-pill" data-kind="G">已有公开实测数据</button>
-      <button class="btn-pill" data-kind="Q">仅定性提及</button>
-    </div>
-    <div class="filter-group">
-      <input type="search" id="search" class="search-input" placeholder="搜索企业、指标名或关键词（如 Ramp / 回滚 / 沙盒）"/>
-      <div class="view-tabs">
-        <button class="btn-pill active" id="btn-matrix">矩阵热力视图</button>
-        <button class="btn-pill" id="btn-table">12 家明细对照表</button>
+  <main class="stage">
+    <section class="toolbar">
+      <div class="filter-group">
+        <span class="filter-label">维度筛选</span>
+        <button class="btn-pill active" data-dim="all">全部维度</button>
+        <button class="btn-pill" data-dim="多">多 · 产出与吞吐</button>
+        <button class="btn-pill" data-dim="快">快 · 速度与周期</button>
+        <button class="btn-pill" data-dim="好">好 · 质量与稳定</button>
+        <button class="btn-pill" data-dim="省">省 · 成本与专注</button>
       </div>
-    </div>
-  </section>
-
-  <div class="legend-row">
-    <div class="legend-pills">
-      <span class="pill pill-g">已有公开实测数据（点击查看原文数值）</span>
-      <span class="pill pill-q">仅定性提及（暂缺公开数据）</span>
-      <span class="pill" style="background:#FFF;border:1px solid #CBD5E1;color:#64748B;">留白 = 未披露</span>
-    </div>
-    <span id="match-count">显示 12 / 12 家企业</span>
-  </div>
-
-  <div class="matrix-wrap" id="matrix-wrap">
-    <table class="hm" id="hm-table"></table>
-  </div>
-
-  <div class="detail-table-wrap" id="detail-wrap">
-    <table class="dt" id="dt-table"></table>
-  </div>
-
-  <section class="drawer" id="drawer">
-    <div class="drawer-head">
-      <div>
-        <strong id="drawer-title" style="font-size:16px;"></strong>
-        <span id="drawer-sub" style="margin-left:10px;font-size:12.5px;color:#64748B;"></span>
+      <div class="filter-group">
+        <span class="filter-label">披露状态</span>
+        <button class="btn-pill active" data-kind="all">全部</button>
+        <button class="btn-pill" data-kind="G">已有公开实测数据</button>
+        <button class="btn-pill" data-kind="Q">仅定性提及</button>
       </div>
-      <button class="btn-pill" onclick="closeDrawer()">收起明细</button>
+      <div class="filter-group">
+        <input type="search" id="search" class="search-input" placeholder="搜索企业、指标或关键词"/>
+        <button class="btn-pill active" id="btn-matrix">矩阵视图</button>
+        <button class="btn-pill" id="btn-table">明细对照表</button>
+      </div>
+    </section>
+
+    <div class="legend-bar">
+      <div class="legend-pills">
+        <span class="pill pill-g">已有公开实测数据（点击看具体数值）</span>
+        <span class="pill pill-q">仅定性提及（暂缺公开数据）</span>
+        <span class="pill" style="background:transparent;border:1px solid var(--tbl-line-strong);color:var(--muted);">留白 = 未披露</span>
+      </div>
+      <span id="match-count">显示 12 / 12 家企业</span>
     </div>
-    <div class="drawer-grid" id="drawer-grid"></div>
-  </section>
+
+    <div class="matrix-wrap" id="matrix-wrap">
+      <table class="hm" id="hm-table">
+        <colgroup>
+          <col style="width:162px;"/>
+          <col style="width:140px;"/><col style="width:140px;"/>
+          <col style="width:140px;"/><col style="width:140px;"/><col style="width:140px;"/>
+          <col style="width:140px;"/><col style="width:140px;"/><col style="width:140px;"/>
+          <col style="width:140px;"/><col style="width:140px;"/>
+        </colgroup>
+        <thead id="hm-thead"></thead>
+        <tbody id="hm-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="detail-table-wrap" id="detail-wrap">
+      <table class="dt" id="dt-table"></table>
+    </div>
+
+    <section class="drawer" id="drawer">
+      <div class="drawer-head">
+        <div>
+          <strong id="drawer-title" style="font-size:16px;"></strong>
+          <span id="drawer-sub" style="margin-left:10px;font-size:12.5px;color:var(--muted);"></span>
+        </div>
+        <button class="btn-pill" onclick="closeDrawer()">收起明细</button>
+      </div>
+      <div class="drawer-grid" id="drawer-grid"></div>
+    </section>
+
+    <div class="banner-takeaway">
+      跨 12 家标杆企业的共同重心落在“端到端交付周期 + 自动验证与线上稳定 + 有效 PR 吞吐”三条主线上，高产出必须配前置门禁或成本熔断。
+    </div>
+  </main>
 
   <footer class="footer-note">
-    <span>数据口径：159 份公开工程实录 · 94 家实名外部企业横向抽样（12 家核心横截面）</span>
-    <span>提示：悬停胶囊看单项实测，点击企业名或胶囊锁定四维全貌</span>
+    <span class="verdict-line">默认对齐 Antigravity Clean Blueprint，与报告正文图表视觉同源；顶部可随时切换 6 套风格预览。</span>
+    <span class="source-line">来源：159 份公开工程实录 · 94 家实名外部企业横截面（12 家代表机构）</span>
   </footer>
 </div>
 
@@ -389,12 +855,44 @@
 <script>
 const ROWS = [{"company": "Anthropic", "archetype": "前沿模型实验室", "cells": [null, {"metric": "AI 代码占比 / 行数", "kind": "G", "dim": "多", "detail": "Claude Code 约 90% 代码由 AI 编写并审查（全司已合并约 80%）；人均日均代码量 2026 Q3 较 2024 均值增超 45 倍。"}, {"metric": "大型迁移周期", "kind": "G", "dim": "快", "detail": "Messages API Python→Rust 迁移耗时 5–6 个月（原估 2 年），Bun 重写用 11 天。"}, null, {"metric": "自动化等级 AL0–AL5", "kind": "G", "dim": "快", "detail": "AL4 AI 主导任务占比达 26%，彻底无人介入的 AL5 仍为 0。"}, {"metric": "生产影子流量比对", "kind": "G", "dim": "好", "detail": "100% 生产影子流量逐条比对、沙盒越界率压至 <2%。"}, {"metric": "90 天删除率", "kind": "G", "dim": "好", "detail": "上线后持续追踪 90 天代码删除率，防止短期生成后快速返工。"}, {"metric": "免逐行细读率", "kind": "G", "dim": "好", "detail": "迁移期约 80% Agent PR 免人类逐行细读，按风险分 0/1/2 人审批。"}, {"metric": "沙盒 CPU 降幅", "kind": "G", "dim": "省", "detail": "控制面与按需沙盒解耦后 CPU 降约 70%（平均 1/3）、内存降超 80%；Bun 重写 85% 工时投入校验与修测试。"}, null], "summary": {"多": "Claude Code 约 90% 代码由 AI 编写并审查（全司已合并约 80%）；人均日均代码量 2026 Q3 较 2024 均值增超 45 倍。", "快": "Messages API Python→Rust 迁移耗时 5–6 个月（原估 2 年）；AL4 AI 主导任务占比 26%（AL5 仍为 0）。", "好": "100% 生产影子流量逐条比对、沙盒越界率压至 <2%；迁移期约 80% PR 免逐行细读；跟踪 90 天删除率。", "省": "控制面与沙盒解耦后 CPU 降约 70%（平均 1/3）、内存降超 80%；Bun 重写 85% 工时投入校验与修测试。"}}, {"company": "OpenAI", "archetype": "前沿模型实验室", "cells": [{"metric": "周合并 PR 增幅", "kind": "G", "dim": "多", "detail": "Codex 团队周合入 PR 增长约 70%。"}, {"metric": "人均代码改动量", "kind": "G", "dim": "多", "detail": "人均日改代码行数约为 2025 年前 7 倍。"}, {"metric": "系统迁移周期", "kind": "G", "dim": "快", "detail": "Codex Router 从 Spec 到灰测约 4 周（旧方式至少 8 周）；自家数据 Agent 2 个月完成（原估 1 年）。"}, {"metric": "单次 CR 耗时", "kind": "G", "dim": "快", "detail": "辅助审查将单次 PR 评审缩至 2–3 分钟（原 10–15 分钟）。"}, {"metric": "零介入成功率", "kind": "G", "dim": "快", "detail": "15 分钟以内短任务零介入成功率 63.0%→86.8%，4–8 小时 53.3%，32–64 小时 16.7%。"}, {"metric": "端到端 Eval 通过率", "kind": "G", "dim": "好", "detail": "70% Eval 题双模型交叉验证自动入库，P0 一票阻断。"}, {"metric": "故障自动复查", "kind": "Q", "dim": "好", "detail": "发布后结合告警定时自动复查恢复，降低隐性线上故障（定性机制）。"}, {"metric": "产品手感边界", "kind": "Q", "dim": "好", "detail": "代码仓独立划出 human 目录锁定核心交互与产品手感（定性机制）。"}, {"metric": "迁移人力替代", "kind": "G", "dim": "省", "detail": "核心迁移人力由 6 人压至 2 人；Asana 迁移模型算力成本约 1.2 万美元（原人力估算约 600 万美元）。"}, null], "summary": {"多": "Codex 团队周合入 PR 增约 70%，人均日改代码行数为 2025 年前约 7 倍。", "快": "Codex Router 从 Spec 到灰测约 4 周（旧方式至少 8 周）；15 分钟任务零介入率 63.0%→86.8%，32–64 小时仅 16.7%。", "好": "70% Eval 题自动交叉验证入库、P0 一票阻断；仓内划定 human 目录锁核心产品手感。", "省": "核心迁移人力由 6 人压至 2 人；Asana 迁移模型算力成本约 1.2 万美元（原人力估算约 600 万美元）。"}}, {"company": "SpaceXSI (Grok Bot)", "archetype": "高自动化原生小队", "cells": [{"metric": "月合并 PR 吞吐", "kind": "G", "dim": "多", "detail": "227 名贡献者单月合并 10,926 个 PR，5 个月吞吐放大 13.5 倍（个人单月最高 3,127 个）。"}, null, {"metric": "0→1 交付周期", "kind": "G", "dim": "快", "detail": "5 人小队 <4 周交付移动端 iOS v0 首版；每 25–28 小时切出一版桌面客户端。"}, {"metric": "人工审阅耗时", "kind": "G", "dim": "快", "detail": "单次人工审阅耗时由 60 分钟压低至 15 分钟。"}, null, {"metric": "规则与形式化门禁", "kind": "G", "dim": "好", "detail": "固化 167 条仓内规范加 TLA+/Lean 形式化校验，强制视频/截图自证。"}, {"metric": "Commit 回滚率", "kind": "G", "dim": "好", "detail": "13.5 倍吞吐下 Commit 回滚率从 0.98% 降至 0.47%（-52%）。"}, null, {"metric": "验证 Token 占比", "kind": "G", "dim": "省", "detail": "每日约 70% Token 投入验证内循环，将代码注释从 65,824 条砍至 1,227 条（-98.1%）。"}, {"metric": "每日看 PR 时长", "kind": "G", "dim": "省", "detail": "工程师每天仅花 20–30 分钟浏览已审核 PR，重复同步会每月 10 次压至 2 次。"}], "summary": {"多": "227 名贡献者单月合并 10,926 个 PR，5 个月吞吐放大 13.5 倍（个人单月最高 3,127 个）。", "快": "5 人小队 <4 周交 iOS v0 首版；人工审阅耗时 60→15 分钟；每 25–28 小时切出一版客户端。", "好": "固化 167 条规范加 TLA+/Lean 校验；13.5 倍吞吐下 Commit 回滚率从 0.98% 降至 0.47%（-52%）。", "省": "每日约 70% Token 投入验证并清理 98.1% 无用注释；每天仅花 20–30 分钟看 PR、同步会每月 10→2 次。"}}, {"company": "Meta", "archetype": "超大规模平台巨头", "cells": [null, {"metric": "人均代码变更 DDM", "kind": "G", "dim": "多", "detail": "全司人均代码变更量 DDM 同比 +68%（目标 >+55%）；FB 局部样本 DDM +53% 但业务实验反降 0.4%。"}, {"metric": "跨团队协作占比", "kind": "G", "dim": "快", "detail": "196 天项目中 93 天卡在跨团队依赖；FM 规划与协作占 54.4% 总时间（高出其余团队 7.28 个百分点）。"}, {"metric": "PR 合并时长 DPT", "kind": "G", "dim": "快", "detail": "局部高生成组 PR 平均合并时长 DPT 升至 48.7 小时（+21%）。"}, null, null, {"metric": "线上 SEV 事故率", "kind": "G", "dim": "好", "detail": "FB 局部样本 SEV 同比 +33%、处理时长增 1.6 倍；FM 团队将其列为强制底线约束。"}, {"metric": "人均半年实验 XDH", "kind": "G", "dim": "好", "detail": "下半年北极星瞄准 XDH（目标 >25%）；110 分个人评分禁直绑绩效防刷分。"}, null, {"metric": "合规年省工时", "kind": "G", "dim": "省", "detail": "FM 隐私合规自动化预计年省约 1,625 小时，战略 ROI 明确锚定 Impact / HC。"}], "summary": {"多": "全司人均代码变更量 DDM 同比 +68%（目标 >+55%）；FB 局部样本 DDM +53% 但业务实验反降 0.4%。", "快": "FM 组织规划与协作占 54.4% 总时间（高出其余团队 7.28 个百分点）；DPT 升至 48.7 小时（+21%）。", "好": "FB 局部样本 SEV 同比 +33%、处理时长增 1.6 倍；XDH 北极星目标 >25%，110 分个人评分禁绑绩效。", "省": "FM 隐私合规自动化预计年省约 1,625 小时，战略 ROI 明确锚定 Impact / HC。"}}, {"company": "Microsoft", "archetype": "超大规模平台巨头", "cells": [{"metric": "团队日均 PR 吞吐", "kind": "G", "dim": "多", "detail": "Copilot Cowork 团队 9 名工程师单日交付 1,211 个 PR，完成核心 Python→Rust 迁移。"}, null, {"metric": "需求交付周期", "kind": "Q", "dim": "快", "detail": "工程体系以 Idea-to-Customer 端到端周期与 EngThrive 作为核心研发追踪口径（暂缺全量数值）。"}, null, {"metric": "故障定位精准度", "kind": "G", "dim": "快", "detail": "Agent 将 Oncall 故障定位缩至单个日志文件 5–10 行（约 90% 准确）。"}, {"metric": "私有评测集主权", "kind": "Q", "dim": "好", "detail": "强调建立与单模型解耦的私有评测集，保住长期技术主权（定性机制）。"}, {"metric": "线上事故率", "kind": "Q", "dim": "好", "detail": "持续监测 PRs / Incident 平衡产出与线上稳定性（定性机制）。"}, null, {"metric": "推理路由降本", "kind": "G", "dim": "省", "detail": "Copilot Fusion 毫秒级调度（MAI Code 1.1 Flash 推理降本至 1/4）；后勤招聘场景省 50%–60% 人工。"}, {"metric": "专注创造时间占比", "kind": "Q", "dim": "省", "detail": "用 Innovation Time Ratio 跟踪被杂务释放后的创造时间比例（定性机制）。"}], "summary": {"多": "Copilot Cowork 团队 9 名工程师单日交付 1,211 个 PR，完成核心 Python→Rust 迁移。", "快": "Agent 将 Oncall 故障定位缩至单文件 5–10 行（约 90% 准确）；Idea-to-Customer 周期作核心监测。", "好": "自建与单模型解耦的私有评测基线，严控每千 PR 事故率且保持多模型独立互评。", "省": "Copilot Fusion 毫秒级路由（MAI Code 1.1 Flash 推理降本至 1/4）；日常后勤招聘场景平均省 50%–60% 人工。"}}, {"company": "Google / DeepMind", "archetype": "前沿实验室 × 超大平台", "cells": [null, {"metric": "AI 生成代码占比", "kind": "G", "dim": "多", "detail": "研发新代码 AI 生成占比达约 75%。"}, {"metric": "端到端交付周期", "kind": "G", "dim": "快", "detail": "L3 团队端到端周期缩 >30%，部分原需 1 年的底层代码升级缩至约 6 周。"}, {"metric": "PR 评审等待监控", "kind": "Q", "dim": "快", "detail": "生成占比达 75% 后人工审核成为新瓶颈，工程侧单列监测等待时长（暂缺具体分钟数）。"}, {"metric": "完全委托 PR 占比", "kind": "G", "dim": "快", "detail": "DeepMind 完全委托 PR（100% AI 写码且人工交互 <3 轮）从 7.5% 升至 11.9%。"}, {"metric": "多层自动化门禁", "kind": "Q", "dim": "好", "detail": "推行单测、沙箱回归、独立版本评测与灰度四层门禁（定性机制）。"}, {"metric": "代码提交存活率", "kind": "G", "dim": "好", "detail": "2.9 万人 A/B 对照中定制模型使代码提交存活率提升 16.8%。"}, null, {"metric": "工时压缩调编门槛", "kind": "G", "dim": "省", "detail": "连续两季标准化任务耗时压缩超 50% 即对应下调新增编制需求。"}, null], "summary": {"多": "研发新代码 AI 生成占比达约 75%。", "快": "L3 团队端到端周期缩 >30%、1 年升级缩至 6 周；DeepMind 完全委托 PR 从 7.5% 升至 11.9%。", "好": "2.9 万人 A/B 对照使代码提交存活率 +16.8%；生成达 75% 后单列监测人工审核等待时长。", "省": "连续两季标准化任务耗时压缩超 50% 即对应下调新增编制需求。"}}, {"company": "Uber", "archetype": "超大规模平台巨头", "cells": [{"metric": "重度用户 PR 增幅", "kind": "G", "dim": "多", "detail": "高采纳研发人员 PR 合入量大幅增长，放弃代码行改盯 Feature 输出。"}, null, {"metric": "Feature 交付速率", "kind": "Q", "dim": "快", "detail": "将部门核心交付指标设为 Feature 交付速率而非发码行数（暂缺统一数值）。"}, null, {"metric": "云沙盒与自主占比", "kind": "G", "dim": "快", "detail": "约 15% 生产 PR 由后台 Agent 自动完成；预构建镜像实现云会话数秒拉起。"}, {"metric": "AI CR 降噪过滤", "kind": "Q", "dim": "好", "detail": "uReview 用多 Bot 置信度过滤与人工采纳率监测压低噪音评语（定性机制）。"}, null, null, {"metric": "单 Token 降本熔断", "kind": "G", "dim": "省", "detail": "切开放模型后每 Token 成本降 50%；3 月预算烧光后上线分级额度与 Cost Check。"}, {"metric": "每周净省杂务时长", "kind": "G", "dim": "省", "detail": "全体工程师每周平均净省约 4 小时（约 70% 来自杂务压缩）。"}], "summary": {"多": "高采纳研发人员 PR 合入量大幅增长，团队放弃代码行而转盯实际功能输出。", "快": "约 15% 生产 PR 由后台 Agent 自动完成；预构建镜像实现云开发会话数秒内拉起。", "好": "uReview 用多 Bot 置信度过滤与人工采纳率监测压低废话评语。", "省": "切开放模型后每 Token 成本降 50%；全体工程师每周平均净省约 4 小时（70% 为杂务压缩）。"}}, {"company": "Spotify", "archetype": "超大规模平台巨头", "cells": [{"metric": "月合并 PR 总量", "kind": "G", "dim": "多", "detail": "月度合并 PR 由上年同期约 8,100 个增至约 17,000 个（+110%），工程质量改进类 PR 升至 31%。"}, null, null, null, null, null, {"metric": "代码年龄返工率", "kind": "G", "dim": "好", "detail": "在高并发合码下不看短期提交，按被修改代码年龄重算 Rework Rate 以监测长期返工。"}, null, null, null], "summary": {"多": "月度合并 PR 由上年同期约 8,100 个增至约 17,000 个（+110%），工程质量改进类 PR 升至 31%。", "好": "在高并发合码下不看短期提交，而是按被修改代码年龄重算 Rework Rate 以监测长期破坏与返工。"}}, {"company": "Ramp", "archetype": "高自动化精锐 SaaS", "cells": [{"metric": "托管 Agent PR 占比", "kind": "G", "dim": "多", "detail": "自研 Inspect 占全司合并 PR 75%（自仓达 90%），CTO 月稳合 100–300 PR，编码会话增 6 倍。"}, null, {"metric": "项目周期 / 发布节奏", "kind": "G", "dim": "快", "detail": "Accounts Receivable 从 10 人 9 月缩至 4 人 3 月，但全司公开大版本发布节奏依然走平。"}, null, {"metric": "云沙盒与 E2E 耗时", "kind": "G", "dim": "快", "detail": "云端同构沙盒 <5 秒拉起（每 30 分钟重建 150+ 仓快照），3,500 用例 E2E ~5 分钟跑完。"}, {"metric": "四层自动验证门禁", "kind": "G", "dim": "好", "detail": "静态 + 单测 + 0.1% 不稳定率 E2E + Testo 对抗视频自动录屏。"}, null, {"metric": "低风险免盖章分层", "kind": "Q", "dim": "好", "detail": "Stamp Buddy 免低风险人工盖章，但银行合规高危目录硬锁人工批准（定性机制）。"}, {"metric": "多模型路由与错峰", "kind": "G", "dim": "省", "detail": "5.5 人撑全司 75% PR；Router + Switchyard 省账单 30%–40%，夜间/周末 Flex 压至白天 50%。"}, null], "summary": {"多": "自研 Inspect 占全司合并 PR 75%（自仓达 90%），CTO 月稳合 100–300 个 PR，代码会话增 6 倍。", "快": "Accounts Receivable 从 10 人 9 月缩至 4 人 3 月；沙盒 <5 秒拉起、3,500 用例 E2E ~5 分钟，但大发布节奏走平。", "好": "E2E 不稳定率 0.1% + Testo 对抗视频自动录屏；Stamp Buddy 免低风险人工盖章但硬锁合规目录。", "省": "5.5 人撑全司 75% PR；Router + Switchyard 省账单 30%–40%、夜间 Flex 价格压至白天 50%。"}}, {"company": "Stripe", "archetype": "高自动化精锐 SaaS", "cells": [{"metric": "全托管周 PR 吞吐", "kind": "G", "dim": "多", "detail": "Minions 每周交付合并约 1,300 个 AI PR，除人工代码评审外全流程无人辅助。"}, null, {"metric": "原型端到端耗时", "kind": "G", "dim": "快", "detail": "Kai V0 由 1.5 人 2 周做出；Protodash 原型 ~1 分钟出可访问链接。"}, null, {"metric": "云沙盒就绪耗时", "kind": "Q", "dim": "快", "detail": "Dev Box 云端开发沙盒数秒至约 2 分钟快速就绪，消除本地配置阻塞。"}, {"metric": "确定性测试门禁", "kind": "Q", "dim": "好", "detail": "无论人写或 Agent 写一律过同等测试覆盖、synthetic 监控与蓝绿可回滚门禁（定性机制）。"}, null, null, {"metric": "平台维护人效杠杆", "kind": "G", "dim": "省", "detail": "服务全司超 1 万周活员工（>86%）的 AI 平台核心维护团队控制在 10 人以内。"}, null], "summary": {"多": "Minions 每周交付合并约 1,300 个 AI PR，除人工代码评审外全流程无人辅助。", "快": "Kai V0 由 1.5 人 2 周做出；Protodash 原型 ~1 分钟出可访问链接、Dev Box ~2 分钟就绪。", "好": "无论人工或 Agent 产码一律过相同测试覆盖、synthetic 监控与蓝绿可回滚门禁。", "省": "服务全司超 1 万周活员工（>86%）的 AI 平台核心维护团队控制在 10 人以内。"}}, {"company": "Intercom", "archetype": "高自动化精锐 SaaS", "cells": [{"metric": "人均合并 PR 吞吐", "kind": "G", "dim": "多", "detail": "9 个月内人均合并 PR 翻倍（约 2 倍），产出总 PR 翻两三倍。"}, {"metric": "AI 生成代码占比", "kind": "G", "dim": "多", "detail": "Claude Code 产码占比远高于 90%。"}, null, {"metric": "AI 审批流转提速", "kind": "G", "dim": "快", "detail": "AI 审批 PR 流转速度为人工审批的 5 倍。"}, {"metric": "CI 扩容成本倍增", "kind": "G", "dim": "快", "detail": "吞吐翻倍后迅速压熔原有 CI，临时扩容成本暴涨至约 10 倍。"}, null, {"metric": "线上回退与事故率", "kind": "Q", "dim": "好", "detail": "高产出下常规事故与客户问题未显著恶化，并交 Stanford 研究组做独立验证（定性+外部验证）。"}, null, {"metric": "算力配额策略", "kind": "Q", "dim": "省", "detail": "成长期允许全任务高配上下文按月付高阶算力账单换组织吞吐探索（定性策略）。"}, null], "summary": {"多": "9 个月内人均合并 PR 翻倍（约 2 倍），产出总 PR 翻两三倍，Claude Code 产码占比远高于 90%。", "快": "AI 审批 PR 流转速度为人工 5 倍；吞吐暴涨曾压熔原 CI 并导致 CI 扩容成本涨至 10 倍。", "好": "常规事故与客户问题在翻倍产出下无明显恶化，并交 Stanford 研究组做第三方代码质量验证。", "省": "成长期允许全任务高配上下文按月付高阶算力账单换组织吞吐探索。"}}, {"company": "快手", "archetype": "复杂存量业务产研团队", "cells": [{"metric": "周均并行需求数", "kind": "G", "dim": "多", "detail": "团队周均并行需求 4.7→6.3。"}, {"metric": "AI 代码染色率", "kind": "G", "dim": "多", "detail": "AI 代码贡献（染色）率约 60%–70%。"}, {"metric": "五段端到端周期", "kind": "G", "dim": "快", "detail": "主站直播端到端仅缩 10%（18.3→16.5 天）：方案 3.8→2.4 天、编码 4.3→3.4 天、联调稳在 2.6 天。"}, {"metric": "评审返工与排队耗时", "kind": "G", "dim": "快", "detail": "排队等待从 5.7 升至 5.9 天、评审返工从 1.9 升至 2.2 天，吞掉大半前端编码提速。"}, null, {"metric": "测试拦截基础 Bug 率", "kind": "G", "dim": "好", "detail": "超过 50% 的基础 Bug 在进入研发自测前已被测试前置拦截。"}, null, null, {"metric": "专项计算任务降本", "kind": "G", "dim": "省", "detail": "实验指标计算从 90 分钟压至 42 秒（计算成本降约 92%）；运营取数中位提效 13 倍。"}, null], "summary": {"多": "团队周均并行需求 4.7→6.3；AI 代码贡献（染色）率约 60%–70%。", "快": "主站直播端到端仅缩 10%（18.3→16.5 天）：方案 3.8→2.4 天、编码 4.3→3.4 天，但排队 5.7→5.9 天、返工 1.9→2.2 天。", "好": "超过 50% 的基础 Bug 在进入研发自测阶段前已被前置拦截。", "省": "实验指标计算从 90 分钟压至 42 秒（计算成本降约 92%），运营单任务取数中位提效约 13 倍。"}}];
 const GROUPS = [["多 · 产出与吞吐", "duo", ["有效合并 PR 吞吐", "AI 代码占比 / 行数"]], ["快 · 速度与周期", "kuai", ["端到端交付周期", "PR 评审耗时", "沙盒构建 / 零介入"]], ["好 · 质量与稳定", "hao", ["自动验证门禁", "回滚 / 事故 / 留存", "免逐行细读 / 体验"]], ["省 · 成本与专注", "she", ["Token 预算与人效", "注意力与路由降本"]]];
+const THEMES = [{"id": "antigravity-clean-blueprint", "label": "Antigravity 蓝图", "dots": ["#1a73e8", "#34a853", "#ea4335"]}, {"id": "consulting-blue-teal", "label": "咨询蓝青", "dots": ["#315bb1", "#47adc6", "#edf2f9"]}, {"id": "editorial-green-benchmark", "label": "期刊墨绿", "dots": ["#284d32", "#488959", "#ece8d9"]}, {"id": "gcloud-dotted-architecture", "label": "云架构点阵", "dots": ["#233042", "#3b82f6", "#16a34a"]}, {"id": "whitepaper-cool-engineering", "label": "白皮书冷灰", "dots": ["#1d4ed8", "#6d28d9", "#e2e8f0"]}, {"id": "dark-slate-telemetry", "label": "暗夜遥测", "dots": ["#0b1220", "#53ddb5", "#83afff"]}];
 const COL_DIMS = ['多','多','快','快','快','好','好','好','省','省'];
+const GROUP_KEYS = ['duo','kuai','hao','she'];
 
-let state = { dim: 'all', kind: 'all', query: '', selectedCompany: null, view: 'matrix' };
+let state = {
+  dim: 'all',
+  kind: 'all',
+  query: '',
+  selectedCompany: null,
+  view: 'matrix',
+  theme: document.documentElement.getAttribute('data-theme') || 'antigravity-clean-blueprint'
+};
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function renderThemes() {
+  const wrap = document.getElementById('theme-buttons');
+  wrap.innerHTML = THEMES.map(t => {
+    const active = state.theme === t.id ? 'active' : '';
+    const dots = t.dots.map(c => `<i class="sw" style="background:${c};"></i>`).join('');
+    return `<button class="theme-btn ${active}" data-theme-id="${t.id}"><span class="swatches">${dots}</span>${esc(t.label)}</button>`;
+  }).join('');
+  wrap.querySelectorAll('[data-theme-id]').forEach(btn => {
+    btn.onclick = () => {
+      const tid = btn.getAttribute('data-theme-id');
+      state.theme = tid;
+      document.documentElement.setAttribute('data-theme', tid);
+      try {
+        localStorage.setItem('if_matrix_theme', tid);
+        var url = new URL(window.location.href);
+        url.searchParams.set('theme', tid);
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {}
+      renderThemes();
+    };
+  });
 }
 
 function cellMatches(cell) {
@@ -422,7 +920,6 @@ function rowMatches(row) {
 }
 
 function renderMatrix() {
-  const tbl = document.getElementById('hm-table');
   let th1 = '<tr><th rowspan="2" class="th-comp">代表企业（点击展开）</th>';
   GROUPS.forEach(([label, cls, subs]) => {
     th1 += `<th colspan="${subs.length}" class="th-g g-${cls} group-end">${esc(label)}</th>`;
@@ -440,6 +937,7 @@ function renderMatrix() {
     });
   });
   th2 += '</tr>';
+  document.getElementById('hm-thead').innerHTML = th1 + th2;
 
   const visibleRows = ROWS.filter(rowMatches);
   let pillTotal = 0;
@@ -462,7 +960,7 @@ function renderMatrix() {
     tbody += '</tr>';
   });
 
-  tbl.innerHTML = `<thead>${th1}${th2}</thead><tbody>${tbody || '<tr><td colspan="11" style="padding:24px;color:#64748B;">当前筛选条件下无匹配企业</td></tr>'}</tbody>`;
+  document.getElementById('hm-tbody').innerHTML = tbody || '<tr><td colspan="11" style="padding:24px;color:var(--muted);">当前筛选条件下无匹配企业</td></tr>';
   document.getElementById('kpi-pills').textContent = pillTotal;
   document.getElementById('match-count').textContent = `显示 ${visibleRows.length} / ${ROWS.length} 家企业`;
   bindTooltips();
@@ -571,6 +1069,7 @@ function renderAll() {
   renderMatrix();
   renderDetailTable();
 }
+renderThemes();
 renderAll();
 </script>
 </body>
